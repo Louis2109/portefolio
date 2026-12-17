@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --background-color: #0b0b0d;
+  --surface-color: #141418;
+  --light-background: #101014;
+  --default-color: #ffffff;
+  --muted-color: #b4b8c2;
+  --heading-color: #ffffff;
+  --accent-color: #dc2626;
+  --accent-hover: #b91c1c;
+  --contrast-color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--background-color);
+  color: var(--default-color);
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--default-color);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* SnapFolio Section Title with Flanking Red Lines */
+.snap-section-title {
+  text-align: center;
+  padding-bottom: 52px;
+  position: relative;
+}
+
+.snap-section-title h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--heading-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.snap-section-title h2::before,
+.snap-section-title h2::after {
+  content: "";
+  width: 48px;
+  height: 2px;
+  background: var(--accent-color);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .snap-section-title h2::before,
+  .snap-section-title h2::after {
+    width: 24px;
+  }
+}
+
+/* SnapFolio Hero Floating Visuals */
+@keyframes snapFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes snapFloatIcon {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+.snap-bg-circle {
+  animation: snapFloat 6s ease-in-out infinite;
+}
+
+.snap-floating-icon {
+  animation: snapFloatIcon 4s ease-in-out infinite;
+}
+
+/* SnapFolio Service Card Diagonal Corner Effect */
+.snap-service-card {
+  position: relative;
+  border: 2px solid rgba(220, 38, 38, 0.18);
+  background-color: var(--surface-color);
+  transition: all 0.25s ease;
+  z-index: 1;
+}
+
+.snap-service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(220, 38, 38, 0.08);
+  clip-path: polygon(72% 0, 100% 28%, 100% 100%, 0 100%, 0 0);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.snap-service-card:hover {
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+.snap-service-card:hover::before {
+  opacity: 1;
+}
+
+/* SnapFolio Resume Timeline Item */
+.snap-resume-item {
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(220, 38, 38, 0.35);
+  position: relative;
+}
+
+.snap-resume-item::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  left: -8px;
+  top: 4px;
+  background: var(--accent-color);
+  border: 2px solid var(--background-color);
+}
+
+/* Reveal Animation */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .snap-bg-circle,
+  .snap-floating-icon {
+    animation: none;
+  }
+
+  .reveal-section,
+  .reveal-section.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
